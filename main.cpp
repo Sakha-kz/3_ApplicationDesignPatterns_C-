@@ -1,15 +1,22 @@
 #include <iostream>
 #include "Order.h"
-#include "IPayment.h"
-#include "Delivery.h"
+#include "Payments.h"
+#include "Deliveries.h"
+#include "Notifications.h"
+#include "Discounts.h"
 
 int main() {
-    Order order("Ноутбук", 1, 500);
-    order.displayOrder();
+    Order order;
 
-    IDelivery delivery("123 Абая", "Берик", 2.5);
-    Yandex delivery1("213 Абая", "Серик", 2.5);
-    delivery.print();
-    delivery1.print();
+    order.addProduct("Ноутбук", 50000, 1);
+    order.addProduct("Мышь", 1500, 2);
+
+    order.setPayment(std::make_unique<CreditCardPayment>());
+    order.setDelivery(std::make_unique<CourierDelivery>());
+    order.setNotification(std::make_unique<EmailNotification>());
+    order.setDiscount(std::make_unique<PercentageDiscount>(10));
+
+    order.processOrder();
+
     return 0;
 }
